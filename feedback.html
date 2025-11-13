@@ -1,0 +1,129 @@
+{% extends "base.html" %}
+
+{% block title %}Feedback - Badin Tourism{% endblock %}
+
+{% block content %}
+<!-- Page Header -->
+<section style="background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('{{ url_for('static', filename='images/hero-bg.jpg') }}') center/cover no-repeat; padding: 100px 0; color: white; text-align: center;">
+    <div class="container">
+        <h1 style="font-size: 3rem; margin-bottom: 20px;">Share Your Feedback</h1>
+        <p style="font-size: 1.2rem;">Help us improve the tourism experience in Badin</p>
+    </div>
+</section>
+
+<!-- Success Notification -->
+<div id="successNotification" class="notification hidden">
+    <div class="notification-content">
+        <span class="notification-icon">✓</span>
+        <span class="notification-text">Feedback submitted successfully!</span>
+        <button class="notification-close" onclick="hideNotification()">×</button>
+    </div>
+</div>
+
+<!-- Feedback Section -->
+<section class="feedback-section">
+    <div class="container">
+        <div class="feedback-container">
+            <form id="feedbackForm" method="POST" action="{{ url_for('submit_feedback') }}">
+                <div class="form-group">
+                    <label for="name">Full Name *</label>
+                    <input type="text" id="name" name="name" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email Address *</label>
+                    <input type="email" id="email" name="email" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="visit-date">Date of Visit</label>
+                    <input type="date" id="visit-date" name="visit_date" class="form-control">
+                </div>
+                <div class="form-group">
+                    <label>Overall Experience *</label>
+                    <div class="rating">
+                        <input type="radio" id="star5" name="rating" value="5" required>
+                        <label for="star5"><i class="fas fa-star"></i></label>
+                        <input type="radio" id="star4" name="rating" value="4">
+                        <label for="star4"><i class="fas fa-star"></i></label>
+                        <input type="radio" id="star3" name="rating" value="3">
+                        <label for="star3"><i class="fas fa-star"></i></label>
+                        <input type="radio" id="star2" name="rating" value="2">
+                        <label for="star2"><i class="fas fa-star"></i></label>
+                        <input type="radio" id="star1" name="rating" value="1">
+                        <label for="star1"><i class="fas fa-star"></i></label>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="attraction">Favorite Attraction</label>
+                    <select id="attraction" name="attraction" class="form-control">
+                        <option value="">Select an attraction</option>
+                        <option value="bhit-shah">Bhit Shah</option>
+                        <option value="kot-ghulam-muhammad">Kot Ghulam Muhammad</option>
+                        <option value="indus-delta">Indus River Delta</option>
+                        <option value="sharif-tombs">Sharif Tombs</option>
+                        <option value="badin-fort">Badin Fort</option>
+                        <option value="sufi-shrines">Sufi Shrines</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="comments">Comments & Suggestions *</label>
+                    <textarea id="comments" name="comments" class="form-control" placeholder="Share your experience and suggestions for improvement..." required></textarea>
+                </div>
+                <button type="submit" class="btn">Submit Feedback</button>
+            </form>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+// Handle form submission
+document.getElementById('feedbackForm').addEventListener('submit', function(e) {
+    e.preventDefault(); // Prevent default form submission
+    
+    // Get form data
+    const formData = new FormData(this);
+    
+    // Send form data via AJAX
+    fetch(this.action, {
+        method: 'POST',
+        body: formData,
+        headers: {
+            'X-Requested-With': 'XMLHttpRequest'
+        }
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            // Show success notification
+            showNotification();
+            // Reset form
+            this.reset();
+        } else {
+            alert('Error submitting feedback. Please try again.');
+        }
+    })
+    .catch(error => {
+        console.error('Error:', error);
+        alert('Error submitting feedback. Please try again.');
+    });
+});
+
+// Show notification function
+function showNotification() {
+    const notification = document.getElementById('successNotification');
+    notification.classList.remove('hidden');
+    notification.classList.add('show');
+    
+    // Auto hide after 5 seconds
+    setTimeout(hideNotification, 5000);
+}
+
+// Hide notification function
+function hideNotification() {
+    const notification = document.getElementById('successNotification');
+    notification.classList.remove('show');
+    notification.classList.add('hidden');
+}
+</script>
+{% endblock %}

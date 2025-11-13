@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block title %}Gallery - Badin Tourism{% endblock %}
+
+{% block content %}
+<section style="background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('{{ url_for('static', filename='images/heroes/hero-bg.jpg') }}') center/cover no-repeat; padding: 100px 0; color: white; text-align: center;">
+    <div class="container">
+        <h1 style="font-size: 3rem; margin-bottom: 20px;">Badin Gallery</h1>
+        <p style="font-size: 1.2rem;">Explore the visual beauty and cultural heritage of Badin</p>
+    </div>
+</section>
+
+<section style="padding: 80px 0;">
+    <div class="container">
+        <div class="gallery-grid">
+            {% for image in gallery_images %}
+            <div class="gallery-item">
+                <div class="image-placeholder" style="height: 200px;">
+                    <div style="text-align: center;">
+                        <i class="fas fa-image"></i>
+                        <div>{{ image.title }}</div>
+                    </div>
+                </div>
+                <div class="gallery-caption">
+                    <span class="gallery-category">{{ image.category }}</span>
+                    <h4>{{ image.title }}</h4>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

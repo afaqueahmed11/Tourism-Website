@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block title %}Attractions - Badin Tourism{% endblock %}
+
+{% block content %}
+<!-- Page Header with Background Image -->
+<section class="attractions-hero">
+    <div class="container">
+        <h1>Explore Badin's Attractions</h1>
+        <p>Discover the rich heritage and cultural sites of Badin district</p>
+    </div>
+</section>
+
+<!-- Attractions Section -->
+<section style="padding: 80px 0;">
+    <div class="container">
+        <div class="attractions-grid">
+            {% for attraction in attractions %}
+            <div class="attraction-card">
+                <div class="card-image">
+                    <img src="{{ url_for('static', filename='images/' + attraction.image) }}" alt="{{ attraction.name }}">
+                </div>
+                <div class="card-content">
+                    <span class="card-category">{{ attraction.category }}</span>
+                    <h3>{{ attraction.name }}</h3>
+                    <p>{{ attraction.description }}</p>
+                    <a href="{{ url_for('attraction_detail', attraction_id=attraction.id) }}" class="btn" style="margin-top: 15px; padding: 8px 20px; font-size: 0.9rem;">
+                        Learn More
+                    </a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}
